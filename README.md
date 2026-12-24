@@ -8,18 +8,20 @@ Status: **prototype** (not yet released).
 
 | Domain | Tool | What it does | Maturity | CRAN |
 | --- | --- | --- | --- | --- |
-| Science of science | [OpenResearchMetrics](https://github.com/pablosancheznunez/openresearchmetrics) | Open science indicators, each on its own, no composite score; web tool and R package | web: implemented · R: prototype | – |
-| | [narrativecv](https://github.com/pablosancheznunez/narrative-cv-crosswalk) | Narrative CV sections (R4RI, CVA) mapped to evidence in open infrastructures | implemented | submitted |
-| | [academiccareer](https://github.com/pablosancheznunez/academiccareer) | Descriptive career profiles: timelines, contributions, transitions | implemented | submitted |
-| Integrity and governance | [aitrail](https://github.com/pablosancheznunez/aitrail) | Document, verify and disclose AI use in research | implemented | submitted |
-| | [aiinresearch](https://github.com/pablosancheznunez/aiinresearch) | Declared AI use in articles and AI policies; never infers AI authorship | prototype | – |
-| | [scicomm](https://github.com/pablosancheznunez/scicomm) | Fidelity and audience fit in science communication | implemented | submitted |
-| | [FoSci](https://github.com/pablosancheznunez/FoSci) | Forensic scientometrics and paper mills: signals, never accusations | prototype | – |
-| Reproducibility and quality | [reproimage](https://github.com/pablosancheznunez/reproimage) | Integrity and provenance checks for scientific images | implemented | submitted |
+| Science of science | OpenResearchMetrics | Open science indicators, each on its own, no composite score; web tool and R package | web: implemented · R: prototype | – |
+| | narrativecv | Narrative CV sections (R4RI, CVA) mapped to evidence in open infrastructures | implemented | submitted |
+| | academiccareer | Descriptive career profiles: timelines, contributions, transitions | implemented | submitted |
+| Integrity and governance | aitrail | Document, verify and disclose AI use in research | implemented | submitted |
+| | [aiinresearch](https://github.com/pablosancheznunez/AIRes) | Declared AI use in articles and AI policies; never infers AI authorship | prototype | – |
+| | scicomm | Fidelity and audience fit in science communication | implemented | submitted |
+| | FoSci | Forensic scientometrics and paper mills: signals, never accusations | prototype | – |
+| Reproducibility and quality | reproimage | Integrity and provenance checks for scientific images | implemented | submitted |
 | | [REPRO2IMPACT](https://github.com/pablosancheznunez/repro2impact) | Reproducibility indicators and impact: research project | prototype | – |
-| | [researchreproducibility](https://github.com/pablosancheznunez/researchreproducibility) | Reproducibility audits of projects and articles | prototype | – |
+| | researchreproducibility | Reproducibility audits of projects and articles | prototype | – |
 | Infrastructure | [research-tools-ops](https://github.com/pablosancheznunez/research-tools-ops) | Shared CI, CRAN watch and releases | implemented | – |
 | | metascience | This package | prototype | – |
+
+Tools without a link no longer have a public repository.
 
 The same table, always current, from R:
 

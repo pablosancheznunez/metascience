@@ -82,11 +82,15 @@ module_ui <- function(m) {
 missing_ui <- function(pkg) {
   cat_ <- ms_catalogue()
   repo <- cat_$repository[match(pkg, cat_$r_package)]
-  slug <- sub("^https://github.com/", "", repo %||% "")
+  if (length(repo) != 1L || is.na(repo)) {
+    return(shiny::div(class = "ms-note",
+                      shiny::p(shiny::strong(pkg), " is not installed, so this section is not available. ",
+                               "It has no public repository at the moment.")))
+  }
+  slug <- sub("^https://github.com/", "", repo)
   shiny::div(class = "ms-note",
              shiny::p(shiny::strong(pkg), " is not installed, so this section is not available."),
-             shiny::tags$pre(sprintf("remotes::install_github(\"%s\"%s)", slug,
-                                     if (pkg == "openresearchmetrics") ", subdir = \"r\"" else "")))
+             shiny::tags$pre(sprintf("remotes::install_github(\"%s\")", slug)))
 }
 
 app_server <- function(input, output, session) {

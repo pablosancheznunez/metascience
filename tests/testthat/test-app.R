@@ -15,8 +15,9 @@ test_that("the app builds with whatever packages are installed", {
 test_that("missing packages get install instructions instead of a section", {
   html <- as.character(missing_ui("FoSci"))
   expect_match(html, "not installed")
-  expect_match(html, "pablosancheznunez/FoSci", fixed = TRUE)
-  expect_match(as.character(missing_ui("openresearchmetrics")), "subdir", fixed = TRUE)
+  expect_match(html, "no public repository")
+  expect_no_match(html, "install_github")
+  expect_match(as.character(missing_ui("aiinresearch")), "pablosancheznunez/AIRes", fixed = TRUE)
 })
 
 test_that("the catalogue module renders the catalogue", {
