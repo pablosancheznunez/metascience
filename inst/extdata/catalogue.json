@@ -136,21 +136,6 @@
       "notes": "Its versioned transparency detectors are the seed of the planned research reproducibility package."
     },
     {
-      "id": "research-tools-ops",
-      "name": "research-tools-ops",
-      "domain": "infrastructure",
-      "kind": ["infrastructure"],
-      "role": "Reusable GitHub Actions workflows: weekly CRAN check watch, monthly automatic releases and Zenodo DOIs; scientific changes always wait for review.",
-      "r_package": null,
-      "repository": "https://github.com/pablosancheznunez/research-tools-ops",
-      "url": null,
-      "doi": "10.5281/zenodo.23881629",
-      "maturity": "implemented",
-      "cran": "not_applicable",
-      "frozen": false,
-      "notes": "The maintenance layer of the ecosystem; extended rather than replaced."
-    },
-    {
       "id": "metascience",
       "name": "metascience",
       "domain": "infrastructure",

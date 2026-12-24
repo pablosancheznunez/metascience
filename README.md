@@ -18,8 +18,7 @@ Status: **prototype** (not yet released).
 | Reproducibility and quality | reproimage | Integrity and provenance checks for scientific images | implemented | submitted |
 | | [REPRO2IMPACT](https://github.com/pablosancheznunez/repro2impact) | Reproducibility indicators and impact: research project | prototype | – |
 | | researchreproducibility | Reproducibility audits of projects and articles | prototype | – |
-| Infrastructure | [research-tools-ops](https://github.com/pablosancheznunez/research-tools-ops) | Shared CI, CRAN watch and releases | implemented | – |
-| | metascience | This package | prototype | – |
+| Infrastructure | metascience | This package | prototype | – |
 
 Tools without a link no longer have a public repository.
 

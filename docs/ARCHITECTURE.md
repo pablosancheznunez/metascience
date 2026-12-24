@@ -24,7 +24,7 @@
                      │
    open sources: OpenAlex · Crossref · DataCite · ORCID · ROR · OpenAIRE · PubMed · Unpaywall
    ───────────────────────────────────────────────────────────────────
-   research-tools-ops: CI templates · CRAN watch · releases · AI-assisted maintenance (Phase 5)
+   CI in each repository
                                                                * planned
 ```
 
@@ -37,7 +37,6 @@
 | `narrative-cv-crosswalk`, `academiccareer`, `aitrail`, `scicomm`, `reproimage` | existing, frozen | Unchanged. |
 | `FoSci` | new (local) | Distinct methods, distinct ethical safeguards: its own package. Paper mills as a module inside. |
 | `researchreproducibility` | new (local) | Extracted from repro2impact's detectors. |
-| `research-tools-ops` | existing | Extended in Phase 5. |
 
 **Not created**, to avoid empty repositories (rule 13): `metascience-web` (the portal starts in `metascience/site` and moves out only if it grows a build of its own), `metascience-docs` (docs live here), `metascience-data` and `metascience-benchmarks` (cases live in each package's tests until at least two packages share one), `aiinresearch` and `scicom` (aitrail and scicomm fill them). A GitHub organisation is not needed while one person maintains everything; moving repositories later keeps redirects.
 
@@ -58,8 +57,8 @@
 | 4 | Portal built from the catalogue (`site/build.R`, GitHub Pages workflow) | Implemented; publishing needs GitHub Pages enabled on the repository |
 | 4 | `ms_app()`: one Shiny app, modules for openresearchmetrics, FoSci, aiinresearch, scicomm, researchreproducibility | Prototype: module servers tested with shiny::testServer; runs locally, not deployed online |
 | 4 | Design system (`inst/design/`: tokens, light/dark, logo) | Implemented |
-| 5 | Ecosystem health report (weekly, all repositories) in research-tools-ops | Implemented; tested offline and against live data |
-| 5 | Failure triage with optional Claude diagnosis, risk from CODEOWNERS, issues only | Implemented, not yet exercised by a real failure; AI part needs the `ANTHROPIC_API_KEY` secret |
-| 5 | Draft pull requests for routine fixes | Planned: proposals stay in issues until the triage has a track record |
+| 5 | Ecosystem health report (weekly, all repositories) | Withdrawn on 2026-12-24 |
+| 5 | Failure triage with optional Claude diagnosis | Withdrawn on 2026-12-24 |
+| 5 | Draft pull requests for routine fixes | Withdrawn on 2026-12-24 |
 | 6 | Software papers (JOSS/rOpenSci review), benchmarks, reports | Planned |
 | – | Changes to frozen packages | Blocked by CRAN review |

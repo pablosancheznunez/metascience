@@ -56,7 +56,7 @@ The specification describes `openresearchmetrics` as an R package. **It was a Ja
 - `targets` pipeline with versioned transparency detectors (`detector_version 1.1.0`: data, code, materials, preregistration, availability statements), protocol, preregistration, codebook, analyses with E-values and DiD.
 - Not a package. Its detectors are the most reusable part and the seed of `researchreproducibility`.
 
-### research-tools-ops — Phase 5 already partly exists
+### Shared maintenance workflows — withdrawn on 2026-12-24
 - Reusable workflows: weekly CRAN check watch (opens issues, creates releases, Zenodo DOIs) and monthly auto-release for non-CRAN tools. Every project has its own CI with weekly runs against new dependencies; CODEOWNERS gates high-risk paths.
 - **Decision:** extend this repository for AI-assisted maintenance instead of building a parallel system.
 
@@ -77,7 +77,7 @@ neuroconsumer, uxlearn, visualbrief (your instruction); abfunnel (marketing expe
 | C1 Reproducibility | repro2impact detectors, reproimage | Phase 2, `researchreproducibility` from repro2impact. |
 | C2 Benchmarks | Recorded responses and reference images inside packages | Keep inside packages until shared cases exist. |
 | 4.x Shared infrastructure | Duplicated helpers across packages | **Done in Phase 1:** `metascience` (identifiers, status vocabulary, evidence levels, manifest). |
-| 7 AI maintenance | research-tools-ops | Phase 5, extend. |
+| 7 AI maintenance | Shared maintenance workflows | Withdrawn on 2026-12-24. |
 
 ## 4. Overlaps found
 

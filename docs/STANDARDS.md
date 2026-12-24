@@ -38,7 +38,7 @@ These describe how the existing packages are already built (narrativecv, academi
 
 ## Release
 - `R CMD check --as-cran` with no errors or warnings on Linux (devel, release, oldrel-1), Windows and macOS.
-- CRAN submission is always confirmed by the maintainer by email (cannot be automated). After acceptance, `research-tools-ops/cran-watch.yml` watches the package weekly.
+- CRAN submission is always confirmed by the maintainer by email (cannot be automated). After acceptance, the maintainer follows the CRAN check results; nothing watches them automatically.
 - A package submitted to CRAN is frozen until CRAN decides.
 
 ## CI template

@@ -30,5 +30,6 @@
 **Alternatives.** A Shiny app per repository (more deployments to maintain, no shared navigation); a JavaScript front end with a Plumber API (a server to run and secure, which ADR-0003 avoids until needed).
 **Consequence.** Deploying the app online needs a Shiny host (shinyapps.io, Posit Connect or a container); until one is chosen the app runs locally with `ms_app()`.
 
-## ADR-0007 — Maintenance automation extends research-tools-ops (2026-11-03)
+## ADR-0007 — Maintenance automation extends the shared workflows (2026-11-03)
+**Status.** Withdrawn on 2026-12-24: the shared workflows were retired and each repository keeps only its own CI.
 **Decision.** The existing reusable workflows are the base for Phase 5. AI-assisted steps (failure analysis, draft PRs) are added there, constrained by the approval table in `GOVERNANCE.md` and by CODEOWNERS.
