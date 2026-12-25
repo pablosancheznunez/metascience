@@ -20,6 +20,9 @@ card <- function(x) {
   links <- c(
     if (!is.null(x$url)) sprintf("<a href=\"%s\">Use it</a>", esc(x$url)),
     if (!is.null(x$repository)) sprintf("<a href=\"%s\">Code</a>", esc(x$repository)),
+    if (identical(x$cran, "published")) {
+      sprintf("<a href=\"https://CRAN.R-project.org/package=%s\">CRAN</a>", esc(x$r_package))
+    },
     if (!is.null(x$doi)) sprintf("<a href=\"https://doi.org/%s\">DOI</a>", esc(x$doi))
   )
   badges <- c(
@@ -72,8 +75,8 @@ html <- paste0(
   "<section id=\"principles\"><h2>Principles</h2><ul class=\"ms-principles\">",
   paste0("<li>", principles, "</li>", collapse = ""), "</ul></section>",
   "<section id=\"use\"><h2>Use</h2><div class=\"ms-grid\">",
-  "<article class=\"ms-card\"><h3>From R</h3><p>Every tool is an R package. The catalogue and shared foundation:</p>",
-  "<pre><code>remotes::install_github(\"pablosancheznunez/metascience\")\nmetascience::ms_catalogue()</code></pre></article>",
+  "<article class=\"ms-card\"><h3>From R</h3><p>The catalogue and shared foundation, from CRAN:</p>",
+  "<pre><code>install.packages(\"metascience\")\nmetascience::ms_catalogue()</code></pre></article>",
   "<article class=\"ms-card\"><h3>Interactive interfaces</h3><p>One Shiny application with a section per tool. It uses whichever tools are installed.</p>",
   "<pre><code>metascience::ms_app()</code></pre></article>",
   "<article class=\"ms-card\"><h3>Documentation</h3><ul>", doc_links, "</ul></article></div></section>",

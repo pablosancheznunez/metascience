@@ -1,6 +1,6 @@
 Package: metascience
 Title: Catalogue and Shared Infrastructure for Open Metascience Tools
-Version: 0.1.0
+Version: 0.1.0.9000
 Authors@R:
     person("Pablo", "Sánchez-Núñez", email = "psancheznunez@outlook.com",
            role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0001-7845-9506"))
@@ -17,7 +17,8 @@ Description: Catalogue and shared conventions for a set of independent,
     with a section for each installed tool. Every tool remains usable on
     its own.
 License: MIT + file LICENSE
-URL: https://github.com/pablosancheznunez/metascience
+URL: https://pablosancheznunez.com/metascience/,
+    https://github.com/pablosancheznunez/metascience
 BugReports: https://github.com/pablosancheznunez/metascience/issues
 Depends:
     R (>= 4.1.0)

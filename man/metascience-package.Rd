@@ -28,6 +28,7 @@ inferred AI use and similar findings carry their evidence level.
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://pablosancheznunez.com/metascience/}
   \item \url{https://github.com/pablosancheznunez/metascience}
   \item Report bugs at \url{https://github.com/pablosancheznunez/metascience/issues}
 }

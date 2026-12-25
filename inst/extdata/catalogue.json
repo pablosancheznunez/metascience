@@ -1,6 +1,6 @@
 {
-  "catalogue_version": "0.1.0",
-  "updated": "2026-12-24",
+  "catalogue_version": "0.1.1",
+  "updated": "2026-12-25",
   "maturity_levels": {
     "implemented": "Implemented and working: tested, checked and released or ready to release.",
     "implemented_not_validated": "Implemented, but its methods are not yet validated against reference data.",
@@ -41,9 +41,9 @@
       "url": null,
       "doi": "10.5281/zenodo.23881631",
       "maturity": "implemented",
-      "cran": "submitted",
-      "frozen": true,
-      "notes": "Submitted to CRAN; frozen until CRAN decides. Integrated by reference only."
+      "cran": "not_submitted",
+      "frozen": false,
+      "notes": "Integrated by reference only."
     },
     {
       "id": "academiccareer",
@@ -56,8 +56,8 @@
       "url": null,
       "doi": null,
       "maturity": "implemented",
-      "cran": "submitted",
-      "frozen": true,
+      "cran": "not_submitted",
+      "frozen": false,
       "notes": "Complements narrativecv: narrativecv maps evidence to CV frameworks, academiccareer describes the career over time."
     },
     {
@@ -71,22 +71,22 @@
       "url": null,
       "doi": null,
       "maturity": "implemented",
-      "cran": "submitted",
-      "frozen": true,
+      "cran": "not_submitted",
+      "frozen": false,
       "notes": "Covers declared and verified AI use by a research team. Analysis of AI policies and disclosures across publications is planned as a separate component."
     },
     {
       "id": "aiinresearch",
-      "name": "aiinresearch",
+      "name": "AIRes",
       "domain": "integrity_governance",
       "kind": ["r-package"],
       "role": "Declared use of AI in research: disclosure statements in article texts (tools, purposes, non-use, oversight), coding of journal and institutional AI policies on a ten-dimension codebook, and corpus summaries. Declared use only; no inference of AI authorship.",
-      "r_package": "aiinresearch",
+      "r_package": "AIRes",
       "repository": "https://github.com/pablosancheznunez/AIRes",
-      "url": null,
-      "doi": null,
+      "url": "https://pablosancheznunez.com/AIRes/",
+      "doi": "10.32614/cran.package.aires",
       "maturity": "prototype",
-      "cran": "not_submitted",
+      "cran": "published",
       "frozen": false,
       "notes": "Corpus-level complement of aitrail (project-level). Rules tested on synthetic examples only; validation against hand-coded articles and policies pending."
     },
@@ -101,8 +101,8 @@
       "url": null,
       "doi": null,
       "maturity": "implemented",
-      "cran": "submitted",
-      "frozen": true,
+      "cran": "not_submitted",
+      "frozen": false,
       "notes": "Fills the scientific communication evaluation component; no new package is needed."
     },
     {
@@ -116,8 +116,8 @@
       "url": null,
       "doi": "10.5281/zenodo.23881635",
       "maturity": "implemented",
-      "cran": "submitted",
-      "frozen": true,
+      "cran": "not_submitted",
+      "frozen": false,
       "notes": "Provides the image-integrity signals that the planned forensic scientometrics component will consume; it is not duplicated there."
     },
     {
@@ -144,9 +144,9 @@
       "r_package": "metascience",
       "repository": "https://github.com/pablosancheznunez/metascience",
       "url": null,
-      "doi": null,
+      "doi": "10.32614/cran.package.metascience",
       "maturity": "prototype",
-      "cran": "not_submitted",
+      "cran": "published",
       "frozen": false,
       "notes": null
     },

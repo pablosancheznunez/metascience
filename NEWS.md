@@ -1,3 +1,11 @@
+# metascience (development version)
+
+* `ms_app()` and `ms_status()` look for AIRes by the name it has on CRAN. They
+  looked for `aiinresearch`, its former name, so that its section was never
+  available. `ms_harmonise_status()` accepts both names.
+* The catalogue shows what is on CRAN (AIRes and metascience) and no longer links
+  to repositories that do not exist.
+
 # metascience 0.1.0
 
 * `ms_app()`: Shiny interfaces with a module per ecosystem tool.

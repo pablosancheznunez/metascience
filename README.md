@@ -2,31 +2,30 @@
 
 Catalogue and shared infrastructure for a set of open, independent tools that study research: how it is produced and assessed, whether it is done and communicated responsibly, and whether it can be checked and reproduced.
 
-Status: **prototype** (not yet released).
+Status: **prototype**, [on CRAN](https://CRAN.R-project.org/package=metascience) since November 2026. Website: <https://pablosancheznunez.com/metascience/>
 
 ## The ecosystem
 
 | Domain | Tool | What it does | Maturity | CRAN |
 | --- | --- | --- | --- | --- |
 | Science of science | OpenResearchMetrics | Open science indicators, each on its own, no composite score; web tool and R package | web: implemented · R: prototype | – |
-| | narrativecv | Narrative CV sections (R4RI, CVA) mapped to evidence in open infrastructures | implemented | submitted |
-| | academiccareer | Descriptive career profiles: timelines, contributions, transitions | implemented | submitted |
-| Integrity and governance | aitrail | Document, verify and disclose AI use in research | implemented | submitted |
-| | [aiinresearch](https://github.com/pablosancheznunez/AIRes) | Declared AI use in articles and AI policies; never infers AI authorship | prototype | – |
-| | scicomm | Fidelity and audience fit in science communication | implemented | submitted |
+| | narrativecv | Narrative CV sections (R4RI, CVA) mapped to evidence in open infrastructures | implemented | – |
+| | academiccareer | Descriptive career profiles: timelines, contributions, transitions | implemented | – |
+| Integrity and governance | aitrail | Document, verify and disclose AI use in research | implemented | – |
+| | [AIRes](https://github.com/pablosancheznunez/AIRes) | Declared AI use in articles and AI policies; never infers AI authorship | prototype | [published](https://CRAN.R-project.org/package=AIRes) |
+| | scicomm | Fidelity and audience fit in science communication | implemented | – |
 | | FoSci | Forensic scientometrics and paper mills: signals, never accusations | prototype | – |
-| Reproducibility and quality | reproimage | Integrity and provenance checks for scientific images | implemented | submitted |
+| Reproducibility and quality | reproimage | Integrity and provenance checks for scientific images | implemented | – |
 | | [REPRO2IMPACT](https://github.com/pablosancheznunez/repro2impact) | Reproducibility indicators and impact: research project | prototype | – |
 | | researchreproducibility | Reproducibility audits of projects and articles | prototype | – |
-| Infrastructure | metascience | This package | prototype | – |
+| Infrastructure | metascience | This package | prototype | [published](https://CRAN.R-project.org/package=metascience) |
 
 Tools without a link no longer have a public repository.
 
-The same table, always current, from R:
+The same table from R:
 
 ```r
-# install.packages("remotes")
-remotes::install_github("pablosancheznunez/metascience")
+install.packages("metascience")
 
 library(metascience)
 ms_catalogue()          # every tool, its domain, maturity and CRAN status
@@ -43,7 +42,7 @@ install.packages("shiny")
 metascience::ms_app()
 ```
 
-Sections: open science indicators (openresearchmetrics), forensic scientometrics and paper mill screening (FoSci), AI disclosures and AI policies (aiinresearch), readability (scicomm), project audits and article transparency (researchreproducibility). Uploaded files stay in the R session's temporary folder.
+Sections: open science indicators (openresearchmetrics), forensic scientometrics and paper mill screening (FoSci), AI disclosures and AI policies (AIRes), readability (scicomm), project audits and article transparency (researchreproducibility). Uploaded files stay in the R session's temporary folder.
 
 ## Shared foundation
 
@@ -72,4 +71,4 @@ ms_write_manifest(m, "manifest.json")
 
 ## License
 
-MIT. See [`CITATION.cff`](CITATION.cff) to cite.
+MIT. See [`CITATION.cff`](CITATION.cff) to cite. DOI: [10.32614/CRAN.package.metascience](https://doi.org/10.32614/CRAN.package.metascience).

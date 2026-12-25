@@ -2,7 +2,7 @@
 #'
 #' Launches one Shiny application with a section per tool: research
 #' indicators (openresearchmetrics), forensic scientometrics (FoSci), AI
-#' use in research (aiinresearch), reproducibility (researchreproducibility)
+#' use in research (AIRes), reproducibility (researchreproducibility)
 #' and science communication (scicomm), plus the catalogue. Each section uses
 #' its package if it is installed and otherwise says how to install it, so
 #' the packages stay independent of the interface.
@@ -32,7 +32,7 @@ app_modules <- function() {
          ui = orm_ui, server = orm_server),
     list(id = "FoSci", title = "Forensic scientometrics", menu = "Research integrity", pkg = "FoSci",
          ui = fosci_ui, server = fosci_server),
-    list(id = "ai", title = "AI in research", menu = "Research integrity", pkg = "aiinresearch",
+    list(id = "ai", title = "AI in research", menu = "Research integrity", pkg = "AIRes",
          ui = ai_ui, server = ai_server),
     list(id = "scicomm", title = "Science communication", menu = "Research integrity", pkg = "scicomm",
          ui = scicomm_ui, server = scicomm_server),
@@ -88,9 +88,11 @@ missing_ui <- function(pkg) {
                                "It has no public repository at the moment.")))
   }
   slug <- sub("^https://github.com/", "", repo)
+  install <- if (cat_$cran[match(pkg, cat_$r_package)] == "published") sprintf("install.packages(\"%s\")", pkg) else
+    sprintf("remotes::install_github(\"%s\")", slug)
   shiny::div(class = "ms-note",
              shiny::p(shiny::strong(pkg), " is not installed, so this section is not available."),
-             shiny::tags$pre(sprintf("remotes::install_github(\"%s\")", slug)))
+             shiny::tags$pre(install))
 }
 
 app_server <- function(input, output, session) {
@@ -224,7 +226,7 @@ fosci_server <- function(id) {
   })
 }
 
-# aiinresearch -------------------------------------------------------------
+# AIRes -------------------------------------------------------------
 
 ai_ui <- function(id) {
   ns <- shiny::NS(id)
@@ -266,16 +268,16 @@ ai_server <- function(id) {
     }
     detections <- shiny::eventReactive(input$detect, {
       d <- texts(input$csv, input$text)
-      fn("aiinresearch", "air_detect_disclosure")(d$text, id = d$id)
+      fn("AIRes", "air_detect_disclosure")(d$text, id = d$id)
     })
     output$disclosures <- shiny::renderTable(detections()[, c("id", "disclosure_statement", "use_declared",
                                                               "non_use_declared", "oversight_stated", "tools",
                                                               "purposes", "evidence")], na = "")
-    output$summary <- shiny::renderTable(fn("aiinresearch", "air_summarise")(detections()), na = "")
+    output$summary <- shiny::renderTable(fn("AIRes", "air_summarise")(detections()), na = "")
     output$comparison <- shiny::renderTable({
       shiny::req(input$code)
       d <- shiny::isolate(texts(input$policies, input$policy))
-      fn("aiinresearch", "air_compare_policies")(fn("aiinresearch", "air_code_policy")(d$text, id = d$id))
+      fn("AIRes", "air_compare_policies")(fn("AIRes", "air_code_policy")(d$text, id = d$id))
     })
   })
 }

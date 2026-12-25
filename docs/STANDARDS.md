@@ -24,7 +24,7 @@ These describe how the existing packages are already built (narrativecv, academi
 ## Testing
 - `testthat` edition 3, offline by default with recorded API responses in `inst/extdata/examples/` or `tests/testthat/fixtures/`.
 - Every method has a regression test against a stored expected output. Expected outputs are regenerated only by a person.
-- Live API contract tests run weekly in CI, never in `R CMD check`.
+- Live API contract tests run by hand, never in `R CMD check`.
 
 ## Documentation
 - roxygen2 with markdown; every export has an example that runs offline.

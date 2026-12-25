@@ -25,6 +25,12 @@ test_that("unverifiable results are never harmonised as negative", {
                    c("reported", "unverifiable"))
 })
 
+test_that("AIRes is known by its name and by the one it had before", {
+  expect_identical(ms_harmonise_status(c("stated", "no"), "AIRes"), c("reported", "absent_in_sources"))
+  expect_identical(ms_harmonise_status("no", "aiinresearch"), ms_harmonise_status("no", "AIRes"))
+  expect_true("AIRes" %in% ms_status()$r_package)
+})
+
 test_that("unknown statuses and tools are errors", {
   expect_error(ms_harmonise_status("zero", "openresearchmetrics"), "Unknown openresearchmetrics status")
   expect_error(ms_harmonise_status("found", "sometool"), "must be one of")

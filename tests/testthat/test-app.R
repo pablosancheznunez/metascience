@@ -17,7 +17,7 @@ test_that("missing packages get install instructions instead of a section", {
   expect_match(html, "not installed")
   expect_match(html, "no public repository")
   expect_no_match(html, "install_github")
-  expect_match(as.character(missing_ui("aiinresearch")), "pablosancheznunez/AIRes", fixed = TRUE)
+  expect_match(as.character(missing_ui("AIRes")), "install.packages(\"AIRes\")", fixed = TRUE)
 })
 
 test_that("the catalogue module renders the catalogue", {
@@ -50,7 +50,7 @@ test_that("the FoSci module computes signals on the benchmark", {
 })
 
 test_that("the AI module detects disclosures and codes policies", {
-  pkg <- "aiinresearch"
+  pkg <- "AIRes"
   needs(pkg)
   shiny::testServer(ai_server, {
     session$setInputs(text = "Declaration of AI use. We used ChatGPT to improve readability.", detect = 1)
