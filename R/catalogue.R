@@ -5,9 +5,6 @@
 #' presented as a finished product: `implemented`, `implemented_not_validated`,
 #' `prototype`, `planned` and `blocked`.
 #'
-#' `available` says whether anyone can get the tool today: it is on CRAN or has
-#' a public repository. The other tools are listed for reference.
-#'
 #' A component with `frozen = TRUE` has been submitted to CRAN and is not
 #' changed while CRAN reviews it; the ecosystem integrates it by reference.
 #'
@@ -17,9 +14,8 @@
 #' @export
 #' @examples
 #' ms_catalogue()
-#' subset(ms_catalogue(), available)
-#' ms_catalogue(domain = "science_of_science")
-#' ms_catalogue(maturity = "planned")
+#' ms_catalogue(domain = "integrity_governance")
+#' ms_catalogue(maturity = "prototype")
 ms_catalogue <- function(domain = NULL, maturity = NULL) {
   cat_ <- extdata_json("catalogue.json")
   rows <- lapply(cat_$components, function(x) {
@@ -33,7 +29,6 @@ ms_catalogue <- function(domain = NULL, maturity = NULL) {
     )
   })
   out <- do.call(rbind, rows)
-  out$available <- out$cran == "published" | !is.na(out$repository)
   if (!is.null(domain)) {
     unknown <- setdiff(domain, ms_domains()$id)
     if (length(unknown)) stop("Unknown domain: ", paste(unknown, collapse = ", "), call. = FALSE)

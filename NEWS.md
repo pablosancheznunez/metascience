@@ -3,13 +3,10 @@
 * `ms_app()` and `ms_status()` look for AIRes by the name it has on CRAN. They
   looked for `aiinresearch`, its former name, so that its section was never
   available. `ms_harmonise_status()` accepts both names.
-* The catalogue shows what is on CRAN (AIRes and metascience) and no longer links
-  to repositories that do not exist.
-
-* `ms_catalogue()` has a new column, `available`: whether the tool is on CRAN or
-  has a public repository. The app and the website list the other tools apart.
-* `ms_app()` leaves out the sections whose package is neither installed nor
-  public, instead of showing a section nobody could use.
+* The catalogue lists only tools that can be obtained: AIRes, REPRO2IMPACT and
+  this package. The tools without a public version were removed, together with
+  their sections in `ms_app()` and their entries in `ms_status_mappings()`.
+  `ms_outside_scope()` is kept and returns no rows.
 
 # metascience 0.1.0
 

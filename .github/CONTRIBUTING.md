@@ -27,6 +27,5 @@ that anyone can run. Do not attach personal or confidential data.
 
 * Functions for users start with `ms_`. Names use `snake_case`.
 * The catalogue is `inst/extdata/catalogue.json`; the website is built from it.
-* See also the [development standards](https://github.com/pablosancheznunez/metascience/blob/main/docs/STANDARDS.md).
 
 New versions are published when something needs to be fixed, not on a schedule.

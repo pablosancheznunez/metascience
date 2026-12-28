@@ -6,10 +6,9 @@
 \alias{metascience-package}
 \title{metascience: catalogue and shared infrastructure for open metascience tools}
 \description{
-The package is the hub of a set of independent tools that study research.
-It does not re-implement them: it tells you what exists (\code{\link[=ms_catalogue]{ms_catalogue()}}),
-what is installed (\code{\link[=ms_status]{ms_status()}}), and gives every tool the same small
-foundation:
+A small foundation for tools that study research. The package does not
+analyse publications itself. It lists the related tools (\code{\link[=ms_catalogue]{ms_catalogue()}}),
+says which are installed (\code{\link[=ms_status]{ms_status()}}), and offers:
 }
 \details{
 \itemize{
@@ -20,7 +19,7 @@ foundation:
 \item provenance: \code{\link[=ms_manifest]{ms_manifest()}} and \code{\link[=ms_write_manifest]{ms_write_manifest()}}.
 }
 
-Two rules run through the whole ecosystem. A result that cannot be verified
+Two rules run through the package. A result that cannot be verified
 from the sources consulted is reported as unverifiable, never as zero or
 "no". And a statistical signal is never presented as proof: anomalies,
 inferred AI use and similar findings carry their evidence level.

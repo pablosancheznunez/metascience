@@ -1,5 +1,5 @@
 /* Metascience design system: tokens shared by the portal and the
-   interfaces. Same palette as the OpenResearchMetrics web tool; status
+   interfaces. Status
    colours follow the shared result_status vocabulary. */
 :root {
   --ms-bg: #fbfaf8;

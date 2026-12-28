@@ -1,5 +1,5 @@
 {
-  "vocabulary_version": "0.2.0",
+  "vocabulary_version": "0.3.0",
   "vocabularies": {
     "result_status": {
       "description": "Common status of a result, whatever tool produced it. It records what the sources allowed to be said, never a judgement of the researcher or the output.",
@@ -11,12 +11,9 @@
         {"id": "not_applicable", "definition": "The check does not apply to this case (for example random seeds in code without randomness).", "may_be_read_as": "Neither a strength nor a gap."}
       ],
       "mappings": {
-        "openresearchmetrics": {"computed": "reported", "unverifiable": "unverifiable"},
-        "narrativecv": {"found": "reported", "partial": "reported", "not_found_in_sources": "absent_in_sources", "source_unavailable": "unverifiable", "no_automated_source": "not_automatable"},
         "repro2impact": {"yes": "reported", "no": "absent_in_sources", "unverifiable": "unverifiable"},
         "AIRes": {"yes": "reported", "no": "absent_in_sources", "stated": "reported", "not_stated": "absent_in_sources", "unverifiable": "unverifiable"},
-        "aiinresearch": {"yes": "reported", "no": "absent_in_sources", "stated": "reported", "not_stated": "absent_in_sources", "unverifiable": "unverifiable"},
-        "researchreproducibility": {"yes": "reported", "no": "absent_in_sources", "met": "reported", "not_met": "absent_in_sources", "not_applicable": "not_applicable", "unverifiable": "unverifiable"}
+        "aiinresearch": {"yes": "reported", "no": "absent_in_sources", "stated": "reported", "not_stated": "absent_in_sources", "unverifiable": "unverifiable"}
       }
     },
     "evidence_level": {

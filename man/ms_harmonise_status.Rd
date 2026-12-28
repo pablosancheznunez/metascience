@@ -23,14 +23,13 @@ For \code{ms_status_mappings()}, a data frame with columns \code{tool},
 \code{status} and \code{common_status}.
 }
 \description{
-Each tool reports results in its own terms (for example \code{computed} in
-openresearchmetrics or \code{not_found_in_sources} in narrativecv). This function
+Each tool reports results in its own terms (for example \code{stated} in
+AIRes or \code{yes} in repro2impact). This function
 translates them to the common \code{result_status} vocabulary so that results
 from several tools can be combined in one table without reading an
 unverifiable result as a negative one.
 }
 \examples{
-ms_harmonise_status(c("found", "not_found_in_sources", "source_unavailable"),
-                    tool = "narrativecv")
+ms_harmonise_status(c("stated", "not_stated", "unverifiable"), tool = "AIRes")
 ms_status_mappings()
 }

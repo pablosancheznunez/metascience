@@ -37,34 +37,24 @@ card <- function(x) {
          "</article>")
 }
 
-# Same rule as the `available` column of ms_catalogue().
-available <- function(x) identical(x$cran, "published") || !is.null(x$repository)
-public <- Filter(available, cat_$components)
-other <- Filter(Negate(available), cat_$components)
-shown <- Filter(function(d) any(vapply(public, function(x) x$domain == d$id, NA)), cat_$domains)
+tools <- cat_$components
+shown <- Filter(function(d) any(vapply(tools, function(x) x$domain == d$id, NA)), cat_$domains)
 
 domains <- vapply(shown, function(d) {
-  comps <- Filter(function(x) x$domain == d$id, public)
+  comps <- Filter(function(x) x$domain == d$id, tools)
   paste0("<section id=\"", d$id, "\"><h2>", esc(d$name), "</h2><p class=\"ms-lede\">", esc(d$question),
          "</p><div class=\"ms-grid\">", paste(vapply(comps, card, ""), collapse = ""), "</div></section>")
 }, "")
-
-unavailable <- if (length(other)) paste0(
-  "<section id=\"unavailable\"><h2>Without a public version</h2><p class=\"ms-lede\">Listed for reference: ",
-  "these tools are not on CRAN and have no public repository.</p><div class=\"ms-grid\">",
-  paste(vapply(other, card, ""), collapse = ""), "</div></section>")
 
 principles <- c(
   "Each indicator stands alone, with its evidence and its limits. No composite scores and no rankings of people.",
   "A result that cannot be verified is <em>unverifiable</em>, never zero or &ldquo;no&rdquo;. Not found is not absent.",
   "An anomaly is not misconduct. Findings carry an evidence level: signal, pattern, documentary, established.",
   "Only declared AI use is measured. Automated AI-text detection is not evidence of authorship.",
-  "Every method is versioned and bound to its code, with a stored expected result.",
-  "Automation runs routine maintenance; changes to methods, indicators or evidence always need human review."
+  "Every method is versioned and bound to its code, with a stored expected result."
 )
 
-docs <- c(AUDIT = "What exists and how it is integrated", ARCHITECTURE = "Architecture and roadmap, with the status of every deliverable",
-          STANDARDS = "Development standards", GOVERNANCE = "Scientific governance", DECISIONS = "Architectural decisions")
+docs <- c(GOVERNANCE = "Scientific governance")
 doc_links <- paste0("<li><a href=\"", repo, "/blob/main/docs/", names(docs), ".md\">", esc(docs), "</a></li>", collapse = "")
 
 css <- paste(readLines("inst/design/metascience.css", warn = FALSE), collapse = "\n")
@@ -72,23 +62,22 @@ html <- paste0(
   "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">",
   "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
   "<title>Metascience</title>",
-  "<meta name=\"description\" content=\"Open, modular tools that study research: assessment, integrity, AI use, communication and reproducibility.\">",
+  "<meta name=\"description\" content=\"An R package with a small foundation for tools that study research: identifiers, vocabularies, provenance and a catalogue.\">",
   "<link rel=\"icon\" href=\"logo.svg\" type=\"image/svg+xml\"><style>", css, "</style></head><body>",
   "<header class=\"ms-header\"><div class=\"ms-wrap\"><img src=\"logo.svg\" alt=\"\" width=\"32\" height=\"32\">",
   "<a class=\"ms-brand\" href=\"./\">Metascience</a><nav>",
   paste0("<a href=\"#", vapply(shown, `[[`, "", "id"), "\">", esc(vapply(shown, `[[`, "", "name")), "</a>", collapse = ""),
   "<a href=\"#principles\">Principles</a><a href=\"#use\">Use</a></nav></div></header>",
-  "<main class=\"ms-wrap\"><section><h1>Open tools that study research</h1>",
-  "<p class=\"ms-lede\">A set of independent, interoperable tools for research assessment, research integrity, AI use in research, ",
-  "science communication and reproducibility. Each tool works on its own; they share identifiers, vocabularies and provenance, ",
-  "and every one states how mature it is.</p></section>",
-  paste(domains, collapse = ""), unavailable,
+  "<main class=\"ms-wrap\"><section><h1>A small foundation for tools that study research</h1>",
+  "<p class=\"ms-lede\">The R package metascience validates persistent identifiers, gives results and evidence a common vocabulary, ",
+  "writes provenance manifests and lists the related tools. It does not analyse publications itself.</p></section>",
+  paste(domains, collapse = ""),
   "<section id=\"principles\"><h2>Principles</h2><ul class=\"ms-principles\">",
   paste0("<li>", principles, "</li>", collapse = ""), "</ul></section>",
   "<section id=\"use\"><h2>Use</h2><div class=\"ms-grid\">",
   "<article class=\"ms-card\"><h3>From R</h3><p>The catalogue and shared foundation, from CRAN:</p>",
   "<pre><code>install.packages(\"metascience\")\nmetascience::ms_catalogue()</code></pre></article>",
-  "<article class=\"ms-card\"><h3>Interactive interfaces</h3><p>One Shiny application with a section per tool. It uses whichever tools are installed.</p>",
+  "<article class=\"ms-card\"><h3>Interactive interface</h3><p>A Shiny application with the catalogue and a section on AI use in research, which uses AIRes.</p>",
   "<pre><code>metascience::ms_app()</code></pre></article>",
   "<article class=\"ms-card\"><h3>Documentation</h3><ul>", doc_links, "</ul></article></div></section>",
   "<p class=\"ms-note\">Maturity labels are part of each result: a <em>prototype</em> works for documented cases but is not a finished product, ",

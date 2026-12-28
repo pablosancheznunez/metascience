@@ -1,7 +1,7 @@
 test_that("the catalogue lists every component with valid fields", {
   cat_ <- ms_catalogue()
   expect_s3_class(cat_, "data.frame")
-  expect_true(all(c("openresearchmetrics", "narrativecv", "fosci") %in% cat_$id))
+  expect_true(all(c("aiinresearch", "repro2impact", "metascience") %in% cat_$id))
   expect_false(anyDuplicated(cat_$id) > 0)
   expect_true(all(cat_$domain %in% ms_domains()$id))
   expect_true(all(cat_$maturity %in% c("implemented", "implemented_not_validated",
@@ -16,23 +16,20 @@ test_that("components submitted to CRAN are frozen", {
   expect_true(all(cat_$frozen[cat_$cran == "submitted"]))
 })
 
-test_that("available means on CRAN or with a public repository", {
-  cat_ <- ms_catalogue()
-  expect_type(cat_$available, "logical")
-  expect_false(anyNA(cat_$available))
-  expect_true(all(cat_$available[cat_$cran == "published"]))
-  expect_true(all(c("aiinresearch", "metascience", "repro2impact") %in% cat_$id[cat_$available]))
-  expect_false(any(c("fosci", "scicomm") %in% cat_$id[cat_$available]))
-})
-
 test_that("out-of-scope projects never appear in the catalogue", {
   expect_length(intersect(ms_outside_scope()$id, ms_catalogue()$id), 0)
-  expect_true(all(c("neuroconsumer", "uxlearn", "visualbrief") %in% ms_outside_scope()$id))
+  expect_named(ms_outside_scope(), c("id", "reason"))
+})
+
+test_that("every tool listed can be obtained", {
+  cat_ <- ms_catalogue()
+  expect_true(all(cat_$cran == "published" | !is.na(cat_$repository)))
 })
 
 test_that("filters work and reject unknown values", {
-  expect_true(all(ms_catalogue(domain = "science_of_science")$domain == "science_of_science"))
-  expect_true(all(ms_catalogue(maturity = "planned")$maturity == "planned"))
+  expect_identical(ms_catalogue(domain = "integrity_governance")$name, "AIRes")
+  expect_true(all(ms_catalogue(maturity = "prototype")$maturity == "prototype"))
+  expect_identical(nrow(ms_catalogue(maturity = "planned")), 0L)
   expect_error(ms_catalogue(domain = "astrology"), "Unknown domain")
   expect_error(ms_catalogue(maturity = "finished"), "Unknown maturity")
 })

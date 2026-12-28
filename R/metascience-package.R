@@ -1,9 +1,8 @@
 #' metascience: catalogue and shared infrastructure for open metascience tools
 #'
-#' The package is the hub of a set of independent tools that study research.
-#' It does not re-implement them: it tells you what exists ([ms_catalogue()]),
-#' what is installed ([ms_status()]), and gives every tool the same small
-#' foundation:
+#' A small foundation for tools that study research. The package does not
+#' analyse publications itself. It lists the related tools ([ms_catalogue()]),
+#' says which are installed ([ms_status()]), and offers:
 #'
 #' * persistent identifiers: [ms_doi()], [ms_orcid()], [ms_ror()],
 #'   [ms_identify()];
@@ -11,7 +10,7 @@
 #'   [ms_vocabulary()], [ms_harmonise_status()];
 #' * provenance: [ms_manifest()] and [ms_write_manifest()].
 #'
-#' Two rules run through the whole ecosystem. A result that cannot be verified
+#' Two rules run through the package. A result that cannot be verified
 #' from the sources consulted is reported as unverifiable, never as zero or
 #' "no". And a statistical signal is never presented as proof: anomalies,
 #' inferred AI use and similar findings carry their evidence level.

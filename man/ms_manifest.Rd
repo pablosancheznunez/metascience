@@ -19,8 +19,7 @@ ms_write_manifest(manifest, path)
 \arguments{
 \item{sources}{Data sources consulted: a data frame or a list of records
 with at least \code{source}, and optionally \code{ok}, \code{count}, \code{error} and
-\code{retrieved_at}. The \code{consulted} element returned by the collectors of
-openresearchmetrics and narrativecv can be passed as is.}
+\code{retrieved_at}.}
 
 \item{methods}{Named character vector of methodology versions, for example
 \code{c("oa-publications-share" = "1.0.0")}.}

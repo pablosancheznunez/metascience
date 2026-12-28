@@ -8,7 +8,6 @@
 ^docs$
 ^doc$
 ^Meta$
-^templates$
 ^README\.Rmd$
 ^_site$
 ^README\.md$

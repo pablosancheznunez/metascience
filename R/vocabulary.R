@@ -44,8 +44,8 @@ vocabulary_entry <- function(name) {
 
 #' Harmonise result statuses across tools
 #'
-#' Each tool reports results in its own terms (for example `computed` in
-#' openresearchmetrics or `not_found_in_sources` in narrativecv). This function
+#' Each tool reports results in its own terms (for example `stated` in
+#' AIRes or `yes` in repro2impact). This function
 #' translates them to the common `result_status` vocabulary so that results
 #' from several tools can be combined in one table without reading an
 #' unverifiable result as a negative one.
@@ -57,8 +57,7 @@ vocabulary_entry <- function(name) {
 #'   error, never silently mapped.
 #' @export
 #' @examples
-#' ms_harmonise_status(c("found", "not_found_in_sources", "source_unavailable"),
-#'                     tool = "narrativecv")
+#' ms_harmonise_status(c("stated", "not_stated", "unverifiable"), tool = "AIRes")
 #' ms_status_mappings()
 ms_harmonise_status <- function(status, tool) {
   check_string(status, "status")

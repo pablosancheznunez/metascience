@@ -2,7 +2,7 @@
 % Please edit documentation in R/app.R
 \name{ms_app}
 \alias{ms_app}
-\title{Interactive interfaces for the ecosystem}
+\title{Interactive interface}
 \usage{
 ms_app(...)
 }
@@ -13,18 +13,14 @@ ms_app(...)
 A Shiny app object; printing it launches the app.
 }
 \description{
-Launches one Shiny application with a section per tool: research
-indicators (openresearchmetrics), forensic scientometrics (FoSci), AI
-use in research (AIRes), reproducibility (researchreproducibility)
-and science communication (scicomm), plus the catalogue. Each section uses
-its package if it is installed. If it is not, the section says how to
-install it, or is left out when the package has no public version, so the
-packages stay independent of the interface.
+Launches a Shiny application with the catalogue and a section for AI use in
+research, which uses the AIRes package. If AIRes is not installed, the
+section says how to install it, so the packages stay independent of the
+interface.
 }
 \details{
-Nothing is sent anywhere except the open APIs the tools themselves query
-(for example OpenAlex for an ORCID iD). Uploaded files stay in a temporary
-directory of the R session.
+Nothing is sent anywhere. Uploaded files stay in a temporary directory of
+the R session.
 }
 \examples{
 if (interactive() && requireNamespace("shiny", quietly = TRUE)) {

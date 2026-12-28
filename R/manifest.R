@@ -8,8 +8,7 @@
 #'
 #' @param sources Data sources consulted: a data frame or a list of records
 #'   with at least `source`, and optionally `ok`, `count`, `error` and
-#'   `retrieved_at`. The `consulted` element returned by the collectors of
-#'   openresearchmetrics and narrativecv can be passed as is.
+#'   `retrieved_at`.
 #' @param methods Named character vector of methodology versions, for example
 #'   `c("oa-publications-share" = "1.0.0")`.
 #' @param inputs Paths of input files; each is recorded with its size and MD5

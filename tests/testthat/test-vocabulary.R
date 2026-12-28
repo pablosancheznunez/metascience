@@ -16,13 +16,8 @@ test_that("unverifiable results are never harmonised as negative", {
   m <- ms_status_mappings()
   failing <- m$status %in% c("unverifiable", "source_unavailable")
   expect_true(all(m$common_status[failing] == "unverifiable"))
-  expect_identical(
-    ms_harmonise_status(c("found", "partial", "not_found_in_sources", "source_unavailable",
-                          "no_automated_source", NA), "narrativecv"),
-    c("reported", "reported", "absent_in_sources", "unverifiable", "not_automatable", NA)
-  )
-  expect_identical(ms_harmonise_status(c("computed", "unverifiable"), "openresearchmetrics"),
-                   c("reported", "unverifiable"))
+  expect_identical(ms_harmonise_status(c("yes", "no", "unverifiable", NA), "repro2impact"),
+                   c("reported", "absent_in_sources", "unverifiable", NA))
 })
 
 test_that("AIRes is known by its name and by the one it had before", {
@@ -32,7 +27,7 @@ test_that("AIRes is known by its name and by the one it had before", {
 })
 
 test_that("unknown statuses and tools are errors", {
-  expect_error(ms_harmonise_status("zero", "openresearchmetrics"), "Unknown openresearchmetrics status")
+  expect_error(ms_harmonise_status("zero", "repro2impact"), "Unknown repro2impact status")
   expect_error(ms_harmonise_status("found", "sometool"), "must be one of")
 })
 
