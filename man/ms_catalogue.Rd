@@ -30,11 +30,15 @@ presented as a finished product: \code{implemented}, \code{implemented_not_valid
 \code{prototype}, \code{planned} and \code{blocked}.
 }
 \details{
+\code{available} says whether anyone can get the tool today: it is on CRAN or has
+a public repository. The other tools are listed for reference.
+
 A component with \code{frozen = TRUE} has been submitted to CRAN and is not
 changed while CRAN reviews it; the ecosystem integrates it by reference.
 }
 \examples{
 ms_catalogue()
+subset(ms_catalogue(), available)
 ms_catalogue(domain = "science_of_science")
 ms_catalogue(maturity = "planned")
 }

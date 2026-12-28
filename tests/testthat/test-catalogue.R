@@ -16,6 +16,15 @@ test_that("components submitted to CRAN are frozen", {
   expect_true(all(cat_$frozen[cat_$cran == "submitted"]))
 })
 
+test_that("available means on CRAN or with a public repository", {
+  cat_ <- ms_catalogue()
+  expect_type(cat_$available, "logical")
+  expect_false(anyNA(cat_$available))
+  expect_true(all(cat_$available[cat_$cran == "published"]))
+  expect_true(all(c("aiinresearch", "metascience", "repro2impact") %in% cat_$id[cat_$available]))
+  expect_false(any(c("fosci", "scicomm") %in% cat_$id[cat_$available]))
+})
+
 test_that("out-of-scope projects never appear in the catalogue", {
   expect_length(intersect(ms_outside_scope()$id, ms_catalogue()$id), 0)
   expect_true(all(c("neuroconsumer", "uxlearn", "visualbrief") %in% ms_outside_scope()$id))

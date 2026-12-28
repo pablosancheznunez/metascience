@@ -6,6 +6,11 @@
 * The catalogue shows what is on CRAN (AIRes and metascience) and no longer links
   to repositories that do not exist.
 
+* `ms_catalogue()` has a new column, `available`: whether the tool is on CRAN or
+  has a public repository. The app and the website list the other tools apart.
+* `ms_app()` leaves out the sections whose package is neither installed nor
+  public, instead of showing a section nobody could use.
+
 # metascience 0.1.0
 
 * `ms_app()`: Shiny interfaces with a module per ecosystem tool.

@@ -17,8 +17,9 @@ Launches one Shiny application with a section per tool: research
 indicators (openresearchmetrics), forensic scientometrics (FoSci), AI
 use in research (AIRes), reproducibility (researchreproducibility)
 and science communication (scicomm), plus the catalogue. Each section uses
-its package if it is installed and otherwise says how to install it, so
-the packages stay independent of the interface.
+its package if it is installed. If it is not, the section says how to
+install it, or is left out when the package has no public version, so the
+packages stay independent of the interface.
 }
 \details{
 Nothing is sent anywhere except the open APIs the tools themselves query

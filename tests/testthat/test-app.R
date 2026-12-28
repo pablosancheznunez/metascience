@@ -9,20 +9,27 @@ test_that("the app builds with whatever packages are installed", {
   expect_s3_class(app, "shiny.appobj")
   html <- as.character(app_ui())
   expect_match(html, "Catalogue")
-  for (m in app_modules()) expect_match(html, m$title, fixed = TRUE)
+  for (m in visible_modules()) expect_match(html, m$title, fixed = TRUE)
 })
 
 test_that("missing packages get install instructions instead of a section", {
-  html <- as.character(missing_ui("FoSci"))
+  html <- as.character(missing_ui("AIRes"))
   expect_match(html, "not installed")
-  expect_match(html, "no public repository")
-  expect_no_match(html, "install_github")
-  expect_match(as.character(missing_ui("AIRes")), "install.packages(\"AIRes\")", fixed = TRUE)
+  expect_match(html, "install.packages(\"AIRes\")", fixed = TRUE)
+})
+
+test_that("sections without a public package appear only if it is installed", {
+  pkgs <- function(mods) vapply(mods, `[[`, "", "pkg")
+  expect_identical(pkgs(visible_modules(function(pkg) FALSE)), "AIRes")
+  expect_setequal(pkgs(visible_modules(function(pkg) pkg == "FoSci")), c("AIRes", "FoSci"))
+  expect_length(visible_modules(function(pkg) TRUE), length(app_modules()))
 })
 
 test_that("the catalogue module renders the catalogue", {
   shiny::testServer(catalogue_server, {
-    expect_match(output$catalogue, "FoSci")
+    expect_match(output$catalogue, "AIRes")
+    expect_no_match(output$catalogue, "FoSci")
+    expect_match(output$unavailable, "FoSci")
     expect_match(output$status, "metascience")
   })
 })

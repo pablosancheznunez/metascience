@@ -4,8 +4,9 @@
 #' indicators (openresearchmetrics), forensic scientometrics (FoSci), AI
 #' use in research (AIRes), reproducibility (researchreproducibility)
 #' and science communication (scicomm), plus the catalogue. Each section uses
-#' its package if it is installed and otherwise says how to install it, so
-#' the packages stay independent of the interface.
+#' its package if it is installed. If it is not, the section says how to
+#' install it, or is left out when the package has no public version, so the
+#' packages stay independent of the interface.
 #'
 #' Nothing is sent anywhere except the open APIs the tools themselves query
 #' (for example OpenAlex for an ORCID iD). Uploaded files stay in a temporary
@@ -43,6 +44,13 @@ app_modules <- function() {
 
 has_pkg <- function(pkg) requireNamespace(pkg, quietly = TRUE)
 
+# A section nobody could use (package not installed and not public) is left out.
+visible_modules <- function(installed = has_pkg) {
+  cat_ <- ms_catalogue()
+  public <- cat_$r_package[cat_$available]
+  Filter(function(m) m$pkg %in% public || installed(m$pkg), app_modules())
+}
+
 # Called by name so that the interface never makes the packages hard
 # dependencies of metascience.
 fn <- function(pkg, name) getExportedValue(pkg, name)
@@ -50,7 +58,7 @@ fn <- function(pkg, name) getExportedValue(pkg, name)
 app_ui <- function() {
   css <- paste(readLines(system.file("design", "metascience.css", package = "metascience"), warn = FALSE),
                collapse = "\n")
-  mods <- app_modules()
+  mods <- visible_modules()
   menus <- unique(vapply(mods, `[[`, "", "menu"))
   tabs <- lapply(menus, function(m) {
     items <- Filter(function(x) x$menu == m, mods)
@@ -82,11 +90,6 @@ module_ui <- function(m) {
 missing_ui <- function(pkg) {
   cat_ <- ms_catalogue()
   repo <- cat_$repository[match(pkg, cat_$r_package)]
-  if (length(repo) != 1L || is.na(repo)) {
-    return(shiny::div(class = "ms-note",
-                      shiny::p(shiny::strong(pkg), " is not installed, so this section is not available. ",
-                               "It has no public repository at the moment.")))
-  }
   slug <- sub("^https://github.com/", "", repo)
   install <- if (cat_$cran[match(pkg, cat_$r_package)] == "published") sprintf("install.packages(\"%s\")", pkg) else
     sprintf("remotes::install_github(\"%s\")", slug)
@@ -97,7 +100,7 @@ missing_ui <- function(pkg) {
 
 app_server <- function(input, output, session) {
   catalogue_server("catalogue")
-  for (m in app_modules()) if (has_pkg(m$pkg)) m$server(m$id)
+  for (m in visible_modules()) if (has_pkg(m$pkg)) m$server(m$id)
 }
 
 panel <- function(title, ...) shiny::div(class = "ms-panel", shiny::h3(title), ...)
@@ -109,15 +112,23 @@ catalogue_ui <- function(id) {
   shiny::tagList(
     shiny::p(class = "ms-lede", "Independent tools that study research. Each states how mature it is; ",
              "a prototype works for documented cases but is not a finished product."),
-    panel("Tools", shiny::div(class = "ms-scroll", shiny::tableOutput(ns("catalogue")))),
+    panel("Available tools", shiny::div(class = "ms-scroll", shiny::tableOutput(ns("catalogue")))),
+    panel("Without a public version",
+          shiny::p("Listed for reference: they are not on CRAN and have no public repository."),
+          shiny::div(class = "ms-scroll", shiny::tableOutput(ns("unavailable")))),
     panel("Installed in this R session", shiny::tableOutput(ns("status")))
   )
 }
 
 catalogue_server <- function(id) {
   shiny::moduleServer(id, function(input, output, session) {
-    output$catalogue <- shiny::renderTable(ms_catalogue()[, c("name", "domain", "maturity", "cran", "role")])
-    output$status <- shiny::renderTable(ms_status()[, c("r_package", "maturity", "installed", "version")])
+    cat_ <- ms_catalogue()
+    output$catalogue <- shiny::renderTable(cat_[cat_$available, c("name", "domain", "maturity", "cran", "role")])
+    output$unavailable <- shiny::renderTable(cat_[!cat_$available, c("name", "domain", "maturity", "role")])
+    output$status <- shiny::renderTable({
+      s <- ms_status()
+      s[s$installed | s$id %in% cat_$id[cat_$available], c("r_package", "maturity", "installed", "version")]
+    })
   })
 }
 

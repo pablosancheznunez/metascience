@@ -8,21 +8,26 @@ Status: **prototype**, [on CRAN](https://CRAN.R-project.org/package=metascience)
 
 | Domain | Tool | What it does | Maturity | CRAN |
 | --- | --- | --- | --- | --- |
-| Science of science | OpenResearchMetrics | Open science indicators, each on its own, no composite score; web tool and R package | web: implemented · R: prototype | – |
-| | narrativecv | Narrative CV sections (R4RI, CVA) mapped to evidence in open infrastructures | implemented | – |
-| | academiccareer | Descriptive career profiles: timelines, contributions, transitions | implemented | – |
-| Integrity and governance | aitrail | Document, verify and disclose AI use in research | implemented | – |
-| | [AIRes](https://github.com/pablosancheznunez/AIRes) | Declared AI use in articles and AI policies; never infers AI authorship | prototype | [published](https://CRAN.R-project.org/package=AIRes) |
-| | scicomm | Fidelity and audience fit in science communication | implemented | – |
-| | FoSci | Forensic scientometrics and paper mills: signals, never accusations | prototype | – |
-| Reproducibility and quality | reproimage | Integrity and provenance checks for scientific images | implemented | – |
-| | [REPRO2IMPACT](https://github.com/pablosancheznunez/repro2impact) | Reproducibility indicators and impact: research project | prototype | – |
-| | researchreproducibility | Reproducibility audits of projects and articles | prototype | – |
+| Integrity and governance | [AIRes](https://github.com/pablosancheznunez/AIRes) | Declared AI use in articles and AI policies; never infers AI authorship | prototype | [published](https://CRAN.R-project.org/package=AIRes) |
+| Reproducibility and quality | [REPRO2IMPACT](https://github.com/pablosancheznunez/repro2impact) | Reproducibility indicators and impact: research project | prototype | – |
 | Infrastructure | metascience | This package | prototype | [published](https://CRAN.R-project.org/package=metascience) |
 
-Tools without a link no longer have a public repository.
+### Without a public version
 
-The same table from R:
+Listed for reference: these tools are not on CRAN and have no public repository.
+
+| Domain | Tool | What it does | Maturity |
+| --- | --- | --- | --- |
+| Science of science | OpenResearchMetrics | Open science indicators, each on its own, no composite score; web tool and R package | web: implemented · R: prototype |
+| Science of science | narrativecv | Narrative CV sections (R4RI, CVA) mapped to evidence in open infrastructures | implemented |
+| Science of science | academiccareer | Descriptive career profiles: timelines, contributions, transitions | implemented |
+| Integrity and governance | aitrail | Document, verify and disclose AI use in research | implemented |
+| Integrity and governance | scicomm | Fidelity and audience fit in science communication | implemented |
+| Integrity and governance | FoSci | Forensic scientometrics and paper mills: signals, never accusations | prototype |
+| Reproducibility and quality | reproimage | Integrity and provenance checks for scientific images | implemented |
+| Reproducibility and quality | researchreproducibility | Reproducibility audits of projects and articles | prototype |
+
+The same catalogue from R:
 
 ```r
 install.packages("metascience")
@@ -35,7 +40,7 @@ ms_status()             # which ecosystem packages are installed
 ## Portal and interfaces
 
 - **Portal**: `site/build.R` builds a static page from the catalogue; the Pages workflow publishes it on every change.
-- **Interfaces**: one Shiny app with a section per tool, using whichever tools are installed:
+- **Interfaces**: one Shiny app with a section per tool. Sections whose package is neither installed nor public are left out:
 
 ```r
 install.packages("shiny")

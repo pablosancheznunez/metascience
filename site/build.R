@@ -37,11 +37,22 @@ card <- function(x) {
          "</article>")
 }
 
-domains <- vapply(cat_$domains, function(d) {
-  comps <- Filter(function(x) x$domain == d$id, cat_$components)
+# Same rule as the `available` column of ms_catalogue().
+available <- function(x) identical(x$cran, "published") || !is.null(x$repository)
+public <- Filter(available, cat_$components)
+other <- Filter(Negate(available), cat_$components)
+shown <- Filter(function(d) any(vapply(public, function(x) x$domain == d$id, NA)), cat_$domains)
+
+domains <- vapply(shown, function(d) {
+  comps <- Filter(function(x) x$domain == d$id, public)
   paste0("<section id=\"", d$id, "\"><h2>", esc(d$name), "</h2><p class=\"ms-lede\">", esc(d$question),
          "</p><div class=\"ms-grid\">", paste(vapply(comps, card, ""), collapse = ""), "</div></section>")
 }, "")
+
+unavailable <- if (length(other)) paste0(
+  "<section id=\"unavailable\"><h2>Without a public version</h2><p class=\"ms-lede\">Listed for reference: ",
+  "these tools are not on CRAN and have no public repository.</p><div class=\"ms-grid\">",
+  paste(vapply(other, card, ""), collapse = ""), "</div></section>")
 
 principles <- c(
   "Each indicator stands alone, with its evidence and its limits. No composite scores and no rankings of people.",
@@ -65,13 +76,13 @@ html <- paste0(
   "<link rel=\"icon\" href=\"logo.svg\" type=\"image/svg+xml\"><style>", css, "</style></head><body>",
   "<header class=\"ms-header\"><div class=\"ms-wrap\"><img src=\"logo.svg\" alt=\"\" width=\"32\" height=\"32\">",
   "<a class=\"ms-brand\" href=\"./\">Metascience</a><nav>",
-  paste0("<a href=\"#", vapply(cat_$domains, `[[`, "", "id"), "\">", esc(vapply(cat_$domains, `[[`, "", "name")), "</a>", collapse = ""),
+  paste0("<a href=\"#", vapply(shown, `[[`, "", "id"), "\">", esc(vapply(shown, `[[`, "", "name")), "</a>", collapse = ""),
   "<a href=\"#principles\">Principles</a><a href=\"#use\">Use</a></nav></div></header>",
   "<main class=\"ms-wrap\"><section><h1>Open tools that study research</h1>",
   "<p class=\"ms-lede\">A set of independent, interoperable tools for research assessment, research integrity, AI use in research, ",
   "science communication and reproducibility. Each tool works on its own; they share identifiers, vocabularies and provenance, ",
   "and every one states how mature it is.</p></section>",
-  paste(domains, collapse = ""),
+  paste(domains, collapse = ""), unavailable,
   "<section id=\"principles\"><h2>Principles</h2><ul class=\"ms-principles\">",
   paste0("<li>", principles, "</li>", collapse = ""), "</ul></section>",
   "<section id=\"use\"><h2>Use</h2><div class=\"ms-grid\">",
